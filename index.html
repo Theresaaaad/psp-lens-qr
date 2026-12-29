@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PSP 镜片二维码生成器</title>
+    <meta
+      name="description"
+      content="为 PICO Space Pro 生成处方镜片二维码：输入球镜、柱镜与轴位，在浏览器本地完成计算。"
+    >
+    <meta name="theme-color" content="#071320">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="PSP 镜片二维码生成器">
+    <meta
+      property="og:description"
+      content="输入处方，在浏览器本地生成 PICO Space Pro 镜片二维码。无需安装，不上传数据。"
+    >
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <div class="page">
+      <header class="hero">
+        <div class="hero-top">
+          <a class="brand" href="./" aria-label="psp-lens-qr 首页">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" role="img">
+                <defs>
+                  <linearGradient
+                    id="brand-gradient"
+                    x1="8"
+                    y1="6"
+                    x2="58"
+                    y2="62"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#14b8a6"></stop>
+                    <stop offset="0.55" stop-color="#0f766e"></stop>
+                    <stop offset="1" stop-color="#0b1526"></stop>
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="18" fill="url(#brand-gradient)"></rect>
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="18"
+                  fill="none"
+                  stroke="#ecfeff"
+                  stroke-width="3.2"
+                ></circle>
+                <g fill="#ecfeff">
+                  <rect x="23" y="23" width="6" height="6" rx="1.4"></rect>
+                  <rect x="35" y="23" width="6" height="6" rx="1.4"></rect>
+                  <rect x="29" y="29" width="6" height="6" rx="1.4"></rect>
+                  <rect x="23" y="35" width="6" height="6" rx="1.4"></rect>
+                  <rect x="35" y="35" width="6" height="6" rx="1.4"></rect>
+                </g>
+                <circle cx="49" cy="49" r="4.2" fill="#5eead4"></circle>
+              </svg>
+            </span>
+            <span class="brand-copy">
+              <span class="eyebrow">PSP LENS QR</span>
+              <span class="brand-name">开源 · 纯前端工具</span>
+            </span>
+          </a>
+          <div class="hero-tags" aria-label="工具特性">
+            <span class="tag">无需安装</span>
+            <span class="tag">本地计算</span>
+            <span class="tag">不上传数据</span>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div>
+            <p class="hero-kicker">PRESCRIPTION LENS COMPATIBILITY</p>
+            <h1>
+              输入处方，<br>
+              <span class="gradient-text">立即生成镜片二维码</span>
+            </h1>
+          </div>
+          <div class="hero-side">
+            <p>
+              为 PICO Space Pro 生成可用于镜片校准的处方二维码。支持球镜、负柱镜与轴位，全部在浏览器本地计算。
+            </p>
+            <div class="hero-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              打开即用 · 无需注册 · 无服务器
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" class="layout">
+        <section class="card input-card" aria-labelledby="input-heading">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow dark">PRESCRIPTION</p>
+              <h2 id="input-heading">输入处方</h2>
+            </div>
+            <span class="chip">0.25D 步进</span>
+          </div>
+          <p class="section-copy">
+            球镜和柱镜单位为 D。没有散光时柱镜填 <code>0</code>，轴位会自动设为 <code>0</code>。支持常见的负柱镜写法。
+          </p>
+
+          <form id="prescription-form" novalidate autocomplete="off">
+            <div class="eye-grid">
+              <section class="eye-card" aria-labelledby="left-eye-heading">
+                <div class="eye-head">
+                  <h3 id="left-eye-heading">
+                    <span class="eye-dot" aria-hidden="true"></span>
+                    左眼
+                  </h3>
+                  <span class="eye-abbr">OS</span>
+                </div>
+                <div class="fields">
+                  <div class="field">
+                    <label class="field-label" for="left-sph">
+                      球镜 <small>SPH</small><span class="field-unit">D</span>
+                    </label>
+                    <div class="input-wrap">
+                      <input
+                        id="left-sph"
+                        name="left_sph"
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        spellcheck="false"
+                        value="-1.50"
+                        aria-required="true"
+                      >
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="left-cyl">
+                      柱镜 <small>CYL</small><span class="field-unit">D</span>
+                    </label>
+                    <div class="input-wrap">
+                      <input
+                        id="left-cyl"
+                        name="left_cyl"
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        spellcheck="false"
+                        value="0.00"
+                        aria-required="true"
+                      >
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="left-axis">
+                      轴位 <small>AXIS</small><span class="field-unit">°</span>
+                    </label>
+                    <div class="input-wrap">
+                      <input
+                        id="left-axis"
+                        name="left_axis"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        spellcheck="false"
+                        value="0"
+                        disabled
+                        aria-required="true"
+                      >
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="eye-card eye-card-right" aria-labelledby="right-eye-heading">
+                <div class="eye-head">
+                  <h3 id="right-eye-heading">
+                    <span class="eye-dot" aria-hidden="true"></span>
+                    右眼
+                  </h3>
+                  <span class="eye-abbr">OD</span>
+                </div>
+                <div class="fields">
+                  <div class="field">
+                    <label class="field-label" for="right-sph">
+                      球镜 <small>SPH</small><span class="field-unit">D</span>
+                    </label>
+                    <div class="input-wrap">
+                      <input
+                        id="right-sph"
+                        name="right_sph"
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        spellcheck="false"
+                        value="-1.00"
+                        aria-required="true"
+                      >
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="right-cyl">
+                      柱镜 <small>CYL</small><span class="field-unit">D</span>
+                    </label>
+                    <div class="input-wrap">
+                      <input
+                        id="right-cyl"
+                        name="right_cyl"
+                        type="text"
+                        inputmode="decimal"
+                        autocomplete="off"
+                        spellcheck="false"
+                        value="0.00"
+                        aria-required="true"
+                      >
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="right-axis">
+                      轴位 <small>AXIS</small><span class="field-unit">°</span>
+                    </label>
+                    <div class="input-wrap">
+                      <input
+                        id="right-axis"
+                        name="right_axis"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        spellcheck="false"
+                        value="0"
+                        disabled
+                        aria-required="true"
+                      >
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <details class="advanced">
+              <summary>
+                <span class="summary-plus" aria-hidden="true"></span>
+                高级设置 · 镜片序列号
+              </summary>
+              <div class="advanced-body">
+                <label class="field-label" for="serial">12 位序列号</label>
+                <div class="input-wrap serial-wrap">
+                  <input
+                    id="serial"
+                    name="serial"
+                    type="text"
+                    inputmode="text"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    maxlength="12"
+                    value="AZC1LC000000"
+                    aria-describedby="serial-help"
+                  >
+                </div>
+                <p id="serial-help">
+                  有效格式为 <code>AZC1LC</code> 后接 6 位数字。默认的 <code>AZC1LC000000</code> 是仅通过本地解析的占位值，不是从实体镜片读取的真实编号；有官方镜片时建议填写实际序列号。
+                </p>
+              </div>
+            </details>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">
+                <svg class="icon icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"></path>
+                  <path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"></path>
+                </svg>
+                生成二维码
+              </button>
+              <button class="btn btn-quiet" type="button" id="reset-form">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4v6h6"></path>
+                  <path d="M5.5 10A8 8 0 1112 20a7.6 7.6 0 01-5.4-2.2"></path>
+                </svg>
+                恢复默认处方
+              </button>
+            </div>
+            <p class="status" id="status" role="status" aria-live="polite">
+              正在加载二维码生成器…
+            </p>
+          </form>
+        </section>
+
+        <aside class="card preview-card" aria-labelledby="preview-heading">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow dark">OUTPUT</p>
+              <h2 id="preview-heading">二维码预览</h2>
+            </div>
+            <span class="chip chip-muted" id="qr-meta">Q 级纠错</span>
+          </div>
+
+          <div class="qr-frame" id="qr-frame">
+            <canvas
+              id="qr-canvas"
+              width="512"
+              height="512"
+              role="img"
+              aria-label="由当前处方生成的二维码"
+              hidden
+            ></canvas>
+            <div class="qr-placeholder" id="qr-placeholder">
+              <span class="spinner" id="qr-spinner" aria-hidden="true"></span>
+              <span id="qr-placeholder-text">正在生成…</span>
+            </div>
+          </div>
+
+          <p class="summary" id="summary">—</p>
+
+          <div class="output-actions">
+            <button class="btn btn-primary" type="button" id="save-png" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11"></path>
+                <path d="M8 11l4 4 4-4"></path>
+                <path d="M5 20h14"></path>
+              </svg>
+              保存 PNG
+            </button>
+            <button class="btn btn-secondary" type="button" id="copy-token" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                <path d="M5 15V5a2 2 0 012-2h10"></path>
+              </svg>
+              复制内容
+            </button>
+          </div>
+
+          <details class="tech-details">
+            <summary>技术信息</summary>
+            <dl class="tech-grid">
+              <div class="tech-row">
+                <dt>处方明文</dt>
+                <dd><code id="plaintext-output">—</code></dd>
+              </div>
+              <div class="tech-row">
+                <dt>二维码内容</dt>
+                <dd><code id="token-output">—</code></dd>
+              </div>
+              <div class="tech-row tech-row-inline">
+                <dt>编码</dt>
+                <dd id="payload-meta">—</dd>
+              </div>
+            </dl>
+          </details>
+        </aside>
+      </main>
+
+      <section class="notes" aria-label="使用说明">
+        <article class="note">
+          <span class="note-index">01</span>
+          <div>
+            <h3>浏览器本地计算</h3>
+            <p>处方数据只在当前页面中处理，不会上传到服务器；页面由静态文件组成，可离线部署。</p>
+          </div>
+        </article>
+        <article class="note">
+          <span class="note-index">02</span>
+          <div>
+            <h3>只匹配真实镜片</h3>
+            <p>请按实际佩戴的镜片填写处方。错误的处方会让眼动校准不准确，甚至影响使用体验。</p>
+          </div>
+        </article>
+        <article class="note">
+          <span class="note-index">03</span>
+          <div>
+            <h3>参数范围</h3>
+            <p>球镜 −20.00D 至 +20.00D，柱镜 0 至 −10.00D，轴位 1–180；柱镜为 0 时轴位自动为 0。</p>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>MIT License · 纯静态网页工具 · 所有计算均在本地完成</span>
+        <span>非官方项目，与 PICO、字节跳动及 ZEISS 无关联</span>
+      </footer>
+    </div>
+
+    <noscript>
+      <div class="noscript">此工具需要启用 JavaScript 才能生成二维码。</div>
+    </noscript>
+    <script type="module" src="assets/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "psp-lens-qr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-only PICO Space Pro prescription-lens QR generator",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/codec.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "pico",
+    "pico-space-pro",
+    "prescription-lens",
+    "qrcode",
+    "github-pages",
+    "reverse-engineering"
+  ]
+}
