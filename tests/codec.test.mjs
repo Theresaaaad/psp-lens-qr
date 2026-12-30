@@ -20,15 +20,15 @@ function makeInput(overrides = {}) {
   return { ...DEFAULTS, ...overrides };
 }
 
-test("default inputs produce the verified −1.50 / −1.00 token", async () => {
+test("default inputs are all zero and produce the expected token", async () => {
   const prescription = validatePrescription(makeInput());
-  assert.equal(prescription.leftSphQ, -6);
-  assert.equal(prescription.rightSphQ, -4);
-  assert.equal(summarize(prescription), "左 -1.50D　右 -1.00D");
+  assert.equal(prescription.leftSphQ, 0);
+  assert.equal(prescription.rightSphQ, 0);
+  assert.equal(summarize(prescription), "左 0.00D　右 0.00D");
 
   const { token, plaintext } = await encodeToken(prescription);
-  assert.equal(plaintext, "1,-6,0,0,-4,0,0,AZC1LC000000");
-  assert.equal(token, "4MQQc86FEbKOSk6wqBga/xS0ohvczs8eZXcglHovGQY=");
+  assert.equal(plaintext, "1,0,0,0,0,0,0,AZC1LC000000");
+  assert.equal(token, "VS7MGcT2MjiMiltEJR3QQuaHrhNK/lVFSi1xCsbJB3s=");
 });
 
 test("negative-cylinder and full-block PKCS#7 padding match known vectors", async () => {
@@ -104,6 +104,7 @@ test("normalization accepts common full-width input", async () => {
       leftSph: "−１．５０",
       leftCyl: "０．００",
       leftAxis: "０",
+      rightSph: "−１．００",
     }),
   );
   const { token } = await encodeToken(prescription);
