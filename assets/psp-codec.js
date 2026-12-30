@@ -26,10 +26,10 @@ export const LIMITS = Object.freeze({
 });
 
 export const DEFAULTS = Object.freeze({
-  leftSph: "-1.50",
+  leftSph: "0.00",
   leftCyl: "0.00",
   leftAxis: "0",
-  rightSph: "-1.00",
+  rightSph: "0.00",
   rightCyl: "0.00",
   rightAxis: "0",
   serial: "AZC1LC000000",
