@@ -209,8 +209,9 @@ function showError(error) {
 
 function defaultFilename(prescription) {
   const signed = (quarters) => {
+    if (quarters === 0) return "0.00";
     const value = quarters / 4;
-    return `${value >= 0 ? "+" : ""}${value.toFixed(2)}`;
+    return `${value > 0 ? "+" : ""}${value.toFixed(2)}`;
   };
 
   const parts = ["PSP_Lens_QR", `L${signed(prescription.leftSphQ)}`];
