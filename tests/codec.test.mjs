@@ -72,6 +72,30 @@ test("positive sphere and a different valid serial encode independently", async 
   );
 });
 
+test("high-power prescriptions above 1000 degrees encode correctly", async () => {
+  const prescription = validatePrescription(
+    makeInput({
+      leftSph: "-12.00",
+      leftCyl: "-11.00",
+      leftAxis: "180",
+      rightSph: "-10.25",
+      rightCyl: "-2.00",
+      rightAxis: "90",
+    }),
+  );
+  assert.equal(prescription.leftSphQ, -48);
+  assert.equal(prescription.leftCylQ, -44);
+  assert.equal(prescription.rightSphQ, -41);
+  assert.equal(prescription.rightCylQ, -8);
+
+  const { token, plaintext } = await encodeToken(prescription);
+  assert.equal(plaintext, "1,-48,-44,180,-41,-8,90,AZC1LC000000");
+  assert.equal(
+    token,
+    "tdLtIBiISYc54+Vqv44NBq0hbA3iRxB4krRajVXJz0i7J+LvcGMqI69qLWpAakpl",
+  );
+});
+
 test("invalid inputs are rejected with readable messages", () => {
   assert.throws(
     () => validatePrescription(makeInput({ leftCyl: "0.50" })),
@@ -96,6 +120,17 @@ test("invalid inputs are rejected with readable messages", () => {
   );
   assert.throws(() => parseSerial("PSP000000000"), /AZC1LC/);
   assert.throws(() => parseSerial("AZC1LC12345"), /AZC1LC/);
+  assert.throws(
+    () => validatePrescription(makeInput({ leftSph: "-20.25" })),
+    /-20\.00D 至 \+20\.00D/,
+  );
+  assert.throws(
+    () =>
+      validatePrescription(
+        makeInput({ leftCyl: "-20.25", leftAxis: "180" }),
+      ),
+    /-20\.00D 至 0\.00D/,
+  );
 });
 
 test("normalization accepts common full-width input", async () => {
