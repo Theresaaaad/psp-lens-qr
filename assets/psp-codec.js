@@ -21,7 +21,7 @@ let aesKeyPromise;
 
 export const LIMITS = Object.freeze({
   sphere: Object.freeze({ min: -20, max: 20 }),
-  cylinder: Object.freeze({ min: -10, max: 0 }),
+  cylinder: Object.freeze({ min: -20, max: 0 }),
   axis: Object.freeze({ min: 1, max: 180 }),
 });
 
